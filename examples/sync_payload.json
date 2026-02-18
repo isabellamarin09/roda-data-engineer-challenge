@@ -1,0 +1,33 @@
+{
+  "execution_id": "sync-20260218T071500Z",
+  "sync_timestamp": "2026-02-18T07:15:00.000000Z",
+  "last_sync_from": "1970-01-01T00:00:00",
+  "changed_in_market_data": [
+    {
+      "external_id": "mercadolibre:articulo.mercadolibre.com.co/mco-2103741591-bicicleta-electrica_jm",
+      "price": 3199900.0,
+      "updated_at": "2026-02-18T06:00:00Z"
+    }
+  ],
+  "changed_in_analytics": [
+    {
+      "external_id": "mercadolibre:articulo.mercadolibre.com.co/mco-2103741591-bicicleta-electrica_jm",
+      "price": 3299900.0,
+      "updated_at": "2026-02-18T07:00:00Z"
+    }
+  ],
+  "conflicts": [
+    {
+      "external_id": "mercadolibre:articulo.mercadolibre.com.co/mco-2103741591-bicicleta-electrica_jm",
+      "strategy": "b_newer",
+      "winner_source": "analytics",
+      "winner_price": 3299900.0,
+      "loser_price": 3199900.0
+    }
+  ],
+  "result": {
+    "synced_writes": 2,
+    "conflicts": 1,
+    "dlq_count": 0
+  }
+}

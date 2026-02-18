@@ -1,0 +1,19 @@
+[run]
+source = src
+omit =
+    # Entry points that require browser/infrastructure
+    src/extractor/scraper.py
+    src/extractor/main.py
+    src/extractor/gcs_storage.py
+    src/extractor/gcs_listing.py
+    src/extractor/storage_gcs.py
+    src/extractor/storage.py
+    src/extractor/load_to_postgres.py
+    src/enricher/run_enricher.py
+    src/pipeline/run_pipeline.py
+    src/syncer/run_syncer.py
+    src/syncer/sync_engine.py
+
+[report]
+show_missing = True
+skip_covered = False

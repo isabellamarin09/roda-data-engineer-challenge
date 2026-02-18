@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.venv/Scripts/python -m pytest tests/unit/ -v --tb=short)",
+      "Bash(python -m pytest:*)",
+      "Bash(.venv/Scripts/python.exe -m pip install:*)",
+      "Bash(dir:*)",
+      "Bash(PROJ=\"C:/Users/juanf/OneDrive/Documentos/data_engineer/roda-data-engineer-challenge/roda-data-engineer-challenge\")",
+      "Bash(\"$PROJ/.venv/bin/python\" -m pip install psycopg2-binary pytest pytest-cov httpx playwright --quiet)",
+      "Bash(\"$PROJ/.venv/bin/python\" --version)",
+      "Bash(py:*)",
+      "Bash(py -3 -m pip install:*)",
+      "Bash(PYTHONPATH=. py -3 -m pytest:*)",
+      "Bash(python:*)"
+    ]
+  }
+}

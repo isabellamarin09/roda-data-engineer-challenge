@@ -1,0 +1,64 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: roda_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: roda
+      POSTGRES_PASSWORD: roda123
+      POSTGRES_DB: roda_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U roda -d roda_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  enricher:
+    build:
+      context: .
+      dockerfile: Dockerfile.enricher
+    container_name: roda_enricher
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGDATABASE: roda_db
+      PGUSER: roda
+      PGPASSWORD: roda123
+      PYTHONUNBUFFERED: "1"
+    volumes:
+      - ./staging:/app/staging
+      - ./examples:/app/examples
+    profiles:
+      - enricher
+
+  syncer:
+    build:
+      context: .
+      dockerfile: Dockerfile.syncer
+    container_name: roda_syncer
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGDATABASE: roda_db
+      PGUSER: roda
+      PGPASSWORD: roda123
+      PYTHONUNBUFFERED: "1"
+    profiles:
+      - syncer
+
+volumes:
+  postgres_data:
